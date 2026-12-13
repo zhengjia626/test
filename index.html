@@ -4,49 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>协同工作站</title>
-    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="page">
-      <header class="hero">
-        <p class="eyebrow">Windows × Mac mini</p>
-        <h1>双机协同工作站</h1>
-        <p class="lede">这是一个用于验证网站开发与维护闭环的最小静态站点。</p>
-      </header>
-
-      <section class="grid" aria-label="协同组件状态">
-        <article class="card">
-          <h2>控制 API</h2>
-          <p class="value" id="api-status">检测中…</p>
-          <p class="note">Mac mini 本机 127.0.0.1:8765</p>
-        </article>
-        <article class="card">
-          <h2>本地推理</h2>
-          <p class="value">3 个模型</p>
-          <p class="note">Ollama · qwen 系列</p>
-        </article>
-        <article class="card">
-          <h2>协同链路</h2>
-          <p class="value">Tailscale + SSH</p>
-          <p class="note">Windows → Mac mini</p>
-        </article>
-      </section>
-
-      <section class="panel">
-        <h2>任务契约</h2>
-        <p>每次协作都携带任务 ID、执行方、能力类型与幂等键，状态可恢复、结果可审计。</p>
-        <pre><code>{
-  "task_id": "task-20261213-001",
-  "executor": "mac-mini",
-  "capability": "website.qa",
-  "idempotency_key": "task-20261213-001"
-}</code></pre>
-      </section>
-
-      <footer>
-        <p>静态骨架 · Python http.server 预览 · 后续迁移至 Vite + React + TypeScript + Tailwind</p>
-      </footer>
-    </main>
-    <script src="./app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

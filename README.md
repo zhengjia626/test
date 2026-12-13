@@ -1,37 +1,45 @@
-# 协同工作站（静态骨架）
+# 协同工作站
 
-双机协同网站开发维护场景的 P2-a 最小静态骨架。目标是在引入 Node 工具链之前，先验证「Windows 提交网站改动 → Mac mini 修改并构建 → 结果回传 → Windows 浏览器验收」的闭环。
+双机协同网站开发维护场景的验证站点。目标是在 Mac mini 上完成代码修改、测试与构建，由 Windows 负责需求拆解与浏览器验收。
 
 ## 技术栈
 
-- 当前阶段：纯静态 HTML / CSS / JavaScript，零构建依赖
-- 预览方式：Python 标准库 `http.server`
-- 目标主栈（P2-b）：Vite + React + TypeScript + Tailwind CSS
+- 框架：Vite 6 + React 19 + TypeScript 5.7
+- 样式：Tailwind CSS 4（通过 `@tailwindcss/vite` 插件接入）
+- Node 版本：22.24.0（见 `.nvmrc`），安装位置 `~/.local/node`
 
-## 本地预览
-
-在仓库根目录执行：
+## 常用命令
 
 ```bash
-python3 -m http.server 8080
+npm ci              # 按 lock 文件精确安装依赖
+npm run dev         # 本地开发服务，监听 127.0.0.1:5173
+npm run build       # 类型检查 + 生产构建，产物在 dist/
+npm run preview     # 预览生产构建，监听 127.0.0.1:4173
 ```
 
-然后访问 `http://127.0.0.1:8080`。
+## 本地预览（Windows 侧）
 
-若需从 Windows 透过 Tailscale 访问 Mac mini 上的预览服务，建立隧道：
+在 Mac mini 启动 dev server：
 
 ```bash
-ssh -N -L 8080:127.0.0.1:8080 zhangzhengjia@100.111.128.102
+cd ~/agent-work/sites/test
+export PATH="$HOME/.local/node/bin:$PATH"
+npm run dev
 ```
 
-## 文件说明
+在 Windows 建立隧道：
 
-| 文件 | 用途 |
-|---|---|
-| `index.html` | 页面结构与语义标签 |
-| `styles.css` | 深色主题与响应式栅格 |
-| `app.js` | 交互占位；预留控制 API 探测入口 |
-| `.gitignore` | 忽略缓存、依赖与环境变量文件 |
+```bash
+ssh -N -L 5173:127.0.0.1:5173 zhangzhengjia@100.111.128.102
+```
+
+随后访问 `http://127.0.0.1:5173`。
+
+## 迁移与备份
+
+- 代码、依赖清单与 lock 文件全部在 Git 中，一次 push 即完成备份。
+- 迁移到新机器：解压 Node 22 LTS 到 `~/.local/node`，`git clone` 后执行 `npm ci`。
+- Node 版本由 `.nvmrc` 声明，便于人工或版本管理器对齐。
 
 ## 协同约定
 
